@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Točna keramická dílna, verze 2</title>
+<meta name="claude:search" content="Druhá verze ukázkové landing page smyšlené keramické dílny Točna, postavená podle skillu Web Motion Studio. Plynulý scroll, úvod s fotkou rostoucí z okna, připnutý hrnčířský kruh, kde se při scrollu střídají fáze výroby a mění barva, odhalení kolekce a balíček karet s kurzy.">
+<link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+<style>
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-full-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-ext-full-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-full-italic.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-ext-full-italic.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light dark;--bg:light-dark(#f3eee7,#1a120d);--ink:light-dark(#22170f,#f1e9df);--deep:#2a1b12;--paper:#f3eee7;--clay:#9a5a3a;--acc:#2f5ed8;--mute:light-dark(#6d5d50,#b8a796);--line:light-dark(#d9cfc3,#3a2b21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1;margin:0;font-weight:500;letter-spacing:-.025em;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 144}
+h3{font-weight:600;letter-spacing:-.01em}
+.soft{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+h2{font-size:clamp(32px,5.2vw,60px)}a{color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:#fff;color:var(--deep);font-weight:500;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+#prog{position:fixed;z-index:50;top:0;left:0;right:0;height:3px;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+
+<style>
+nav{position:absolute;z-index:6;top:0;left:0;right:0;color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:22px;gap:16px}
+.logo{font:800 26px/1 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.03em;text-decoration:none}
+nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none}nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.intro{position:relative;height:100svh;min-height:560px;background:var(--deep);color:#fff;overflow:hidden}
+.frame{position:absolute;inset:0}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,8,.5),rgba(20,12,8,.05) 35%,rgba(20,12,8,.78))}
+.word{position:absolute;inset:0;z-index:2;display:none;justify-content:center;align-items:center;pointer-events:none;font:clamp(90px,24vw,360px)/1 Fraunces,serif;font-weight:var(--w,900);font-variation-settings:"SOFT" var(--s,100),"WONK" 1,"opsz" 144;letter-spacing:-.045em;color:var(--paper)}
+.word span{display:inline-block}
+.hcopy{position:absolute;z-index:3;left:0;right:0;bottom:clamp(32px,8vh,80px)}
+.hcopy h1{font-size:clamp(44px,8vw,112px);max-width:11ch;font-weight:400}
+.hcopy p{max-width:42ch;font-size:18px;margin:22px 0 28px;opacity:.92}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.hint{position:absolute;z-index:3;left:50%;bottom:26px;transform:translateX(-50%);font-size:13px;display:none;flex-direction:column;align-items:center;gap:8px;opacity:.8}
+.hint i{width:1.5px;height:34px;background:#fff;transform-origin:top;animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.anim .word{display:flex}.anim .hint{display:flex}
+@media(max-width:700px){nav ul li:not(:last-child){display:none}}
+</style>
+<nav><div class="wrap"><a class="logo" href="#intro">Točna</a><ul><li><a href="#kruh">Výroba</a></li><li><a href="#kolekce">Kolekce</a></li><li><a href="#kurzy">Kurzy</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div></nav>
+<header class="intro" id="intro">
+  <div class="frame"><img src="img/hero.jpg" alt="Ruce tvarují hlínu na hrnčířském kruhu"></div>
+  <div class="word" aria-hidden="true"><span class="l">To</span><span class="r">čna</span></div>
+  <div class="hint" aria-hidden="true">scrollujte<i></i></div>
+  <div class="hcopy wrap">
+    <h1 id="h1">Nádobí, které vzniká v rukou</h1>
+    <p>Malá keramická dílna v Brně. Točíme hrnky, misky a talíře pro každý den a učíme to i vás.</p>
+    <div class="hbtns"><a class="btn magnet" href="#kolekce">Prohlédnout kolekci</a><a class="btn ghost magnet" href="#kurzy">Kurzy na kruhu</a></div>
+  </div>
+</header>
+
+<style>
+.about{padding-block:clamp(90px,14vw,180px)}
+.about h2{font-size:clamp(34px,5.6vw,76px);max-width:16ch}
+.about .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);margin-top:clamp(40px,6vw,72px);align-items:end}
+.about p{font-size:17px;color:var(--mute);max-width:50ch;margin:0}
+.stats{display:flex;gap:clamp(24px,5vw,56px);flex-wrap:wrap}
+.stats b{display:block;font:800 clamp(44px,6vw,72px)/1 Fraunces,serif;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--ink)}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:800px){.about .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about">
+  <div class="wrap">
+    <h2 data-split>Každý kus projde rukama dvakrát. Proto žádné dva nejsou stejné.</h2>
+    <div class="row">
+      <p>Hlínu točíme na kruhu, necháme ji zaschnout a pak ji ručně dočistíme. Glazury mícháme sami a pálíme v malé peci za dílnou, nejvýš dvakrát týdně.</p>
+      <div><div class="stats"><div><b data-n="1240">1 240</b><span>kusů za loňský rok</span></div><div><b data-n="6">6</b><span>vlastních glazur</span></div><div><b data-n="38">38</b><span>absolventů kurzů</span></div></div><p class="note">Smyšlená značka a ukázková čísla.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Signature moment: hrnčířský kruh. Výchozí CSS = klidný seznam fází. */
+.kruh{background:var(--deep);color:var(--paper);padding-block:clamp(64px,10vw,120px)}
+.kruh .wrap>h2{margin-bottom:40px}
+.phase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:56px}
+.phase .disc{aspect-ratio:1;border-radius:50%;overflow:hidden;max-width:420px}
+.phase b{font:300 italic clamp(64px,9vw,120px)/.9 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;color:#8fa9ff;display:block;margin-bottom:10px}
+.phase h3{font-size:clamp(28px,3.4vw,44px);margin-bottom:12px}
+.phase p{margin:0;color:#d6c8ba;max-width:40ch;font-size:17px}
+.stage{display:none}
+.anim .kruh{padding:0;height:100svh;overflow:hidden;position:relative}
+.anim .kruh .list{display:none}
+.anim .stage{display:block;position:absolute;inset:0}
+.stage .bgc{position:absolute;inset:0;background:var(--deep)}
+.stage .disc{position:absolute;left:68%;top:50%;width:min(64vh,46vw);aspect-ratio:1;translate:-50% -50%}
+.stage .pics{position:absolute;inset:0;border-radius:50%;overflow:hidden;clip-path:circle(50% at 50% 50%)}
+.stage .pics img{position:absolute;inset:0}
+.stage .ring{position:absolute;inset:-14%;width:128%;height:128%}
+.stage .txt{position:absolute;left:clamp(16px,6vw,96px);top:50%;translate:0 -50%;width:min(40vw,520px);height:60vh}
+.stage .t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.stage .t b{font:300 italic clamp(72px,10vw,150px)/.85 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;color:#8fa9ff;margin-bottom:12px}
+.stage .t h3{font-size:clamp(30px,3.6vw,48px);margin-bottom:14px}
+.stage .t p{margin:0;font-size:17px;max-width:38ch;opacity:.85}
+.stage .head{position:absolute;left:clamp(16px,6vw,96px);top:clamp(28px,7vh,64px);font:500 16px "Schibsted Grotesk",sans-serif;opacity:.7;letter-spacing:.01em}
+.dots{position:absolute;left:clamp(16px,6vw,96px);bottom:clamp(28px,7vh,64px);display:flex;gap:10px}
+.dots i{width:34px;height:3px;background:currentColor;opacity:.25}
+@media(max-width:800px){
+  .phase{grid-template-columns:minmax(0,1fr)}
+  .stage .disc{left:50%;top:31%;width:min(62vw,40vh)}
+  .stage .txt{left:16px;right:16px;width:auto;top:auto;bottom:70px;translate:none;height:34vh}
+  .stage .t{justify-content:flex-start}
+  .stage .t b{font-size:52px}.stage .t h3{font-size:28px}.stage .t p{font-size:15px}
+}
+</style>
+<section class="kruh" id="kruh">
+  <div class="wrap list">
+    <h2>Od hroudy k hrnku</h2>
+    <div id="list"></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="bgc"></div>
+    <div class="head">Od hroudy k hrnku</div>
+    <div class="disc">
+      <svg class="ring" viewBox="0 0 200 200"><defs><path id="rc" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs><text fill="currentColor" font-family="Fraunces, serif" font-style="italic" font-weight="400" font-size="11" letter-spacing="2.6"><textPath href="#rc" textLength="560" lengthAdjust="spacing">točíme · sušíme · dočišťujeme · glazujeme · pálíme · </textPath></text></svg>
+      <div class="pics" id="pics"></div>
+    </div>
+    <div class="txt" id="txt"></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<style>
+.marq{background:var(--paper);color:var(--deep);overflow:hidden;padding-block:26px;font:300 italic clamp(30px,4.2vw,54px) Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1;white-space:nowrap;border-block:1px solid #e0d6ca}
+.marq .in{display:inline-flex;gap:48px}
+.marq em{font-style:normal;color:var(--acc)}
+</style>
+<div class="marq" aria-hidden="true"><div class="in" id="mq"></div></div>
+
+<style>
+.coll{background:var(--deep);color:var(--paper);padding-block:clamp(64px,10vw,120px)}
+.coll .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.coll .top p{max-width:40ch;color:#cbbcad;margin:0}
+.big{aspect-ratio:21/9;border-radius:8px;overflow:hidden;margin-bottom:40px}
+.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #4a372a}
+.it{padding:22px 20px 26px 0;border-bottom:1px solid #4a372a}
+.it h3{font-size:22px;margin-bottom:6px}.it p{margin:0;color:#cbbcad;font-size:15px}
+.it b{display:block;margin-top:14px;color:#8fa9ff;font-weight:500}
+@media(max-width:800px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}.big{aspect-ratio:4/3}}
+</style>
+<section class="coll" id="kolekce">
+  <div class="wrap">
+    <div class="top"><h2 data-split>Zimní kolekce</h2><p>Matná bílá a hluboká modř. Všechno snese myčku i troubu.</p></div>
+    <div class="big" id="big"><img src="img/dishes.jpg" alt="Stoh bílého ručně točeného nádobí" loading="lazy"></div>
+    <div class="items" id="items"></div>
+    <p class="note" style="color:#a8988a">Ukázkové ceny.</p>
+  </div>
+</section>
+
+<style>
+.kurzy{padding-block:clamp(72px,12vw,140px)}
+.kurzy .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:end;margin-bottom:48px}
+.kurzy .lead p{color:var(--mute);margin:0;max-width:48ch}
+.cards{display:grid;gap:24px}
+.card{position:sticky;top:12vh;min-height:min(64vh,520px);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);transform-origin:center top}
+.card .c{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.card h3{font-size:clamp(30px,4vw,52px)}
+.card p{margin:0;opacity:.85;max-width:36ch}
+.card .pr{font:800 clamp(28px,3.2vw,40px) Fraunces,serif;font-variation-settings:"SOFT" 100}
+.card .im{min-height:220px}
+.card::after{content:"";position:absolute;inset:0;background:#1a120d;opacity:var(--dim,0);pointer-events:none}
+@media(max-width:800px){.kurzy .lead{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr);top:8vh}.card .im{height:200px}}
+</style>
+<section class="kurzy" id="kurzy">
+  <div class="wrap">
+    <div class="lead"><h2 data-split>Zkuste si to na kruhu</h2><p>Malé skupiny po šesti lidech. Hlínu, glazury i výpal máte v ceně, výrobky si odnesete po dvou týdnech.</p></div>
+    <div class="cards" id="cards"></div>
+    <p class="note">Ukázkové ceny a termíny.</p>
+  </div>
+</section>
+
+<style>
+.kont{background:var(--acc);color:#fff;padding-block:clamp(64px,10vw,120px)}
+.kont .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
+.kont h2{font-size:clamp(52px,10vw,150px);font-weight:300;font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+.kont p{opacity:.9;max-width:40ch}
+form{display:grid;gap:14px;align-content:end}
+input,textarea{width:100%;font:16px "Schibsted Grotesk",sans-serif;padding:14px 16px;border-radius:6px;border:0;background:rgba(255,255,255,.14);color:#fff}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.7)}
+input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ok{min-height:24px;margin:0}
+footer{background:var(--deep);color:#a8988a;font-size:14px;padding-block:28px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:800px){.kont .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="kont" id="kontakt">
+  <div class="wrap">
+    <div><h2 data-split>Napište nám</h2><p style="margin-top:20px">Zakázky pro kavárny a restaurace, svatební sady nebo místo v kurzu. Odpovídáme do dvou dnů.</p><p>Dílna Točna, Údolní 12, Brno<br>ahoj@tocna.cz</p></div>
+    <form id="f">
+      <input placeholder="Jméno" required aria-label="Jméno">
+      <input type="email" placeholder="E-mail" required aria-label="E-mail">
+      <textarea rows="4" placeholder="Co byste rádi?" aria-label="Zpráva"></textarea>
+      <div><button class="btn magnet" type="submit">Odeslat</button></div>
+      <p id="ok" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<footer><div class="wrap"><span>Točna · smyšlená značka, ukázkový web</span><span>Fotky: Unsplash (L. Tommasina, T. Heery, R. Petrik, Quino Al)</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const phases=[["01","Točení","Hrouda hlíny se na kruhu během pár minut promění v tvar. Tady se rozhoduje o tloušťce stěny i o tom, jak hrnek padne do ruky.","img/kruh.jpg","#2a1b12"],["02","Dočištění","Po dvou dnech sušení každý kus ručně dočistíme, přidáme ucho a razítko dílny.","img/kurz.jpg","#6e3f27"],["03","Glazura a výpal","Glazuru namáčíme ručně a pálíme při 1 240 °C. Z pece pak vychází nádobí na každý den.","img/dishes.jpg","#1f3a86"]];
+$('#list').innerHTML=phases.map(([n,h,p,src])=>`<div class="phase"><div class="disc"><img src="${src}" alt="" loading="lazy"></div><div><b>${n}</b><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+$('#pics').innerHTML=phases.map(([,h,,src])=>`<img src="${src}" alt="">`).join('');
+$('#txt').innerHTML=phases.map(([n,h,p])=>`<div class="t"><b>${n}</b><h3>${h}</h3><p>${p}</p></div>`).join('');
+const items=[["Hrnek Ráno","350 ml, matná bílá","590 Kč"],["Miska Polévka","Ø 16 cm, modrý okraj","520 Kč"],["Talíř Plochý","Ø 26 cm, bílá","680 Kč"],["Konvice Dvojka","0,8 l, hluboká modř","1 890 Kč"]];
+$('#items').innerHTML=items.map(([a,b,c])=>`<div class="it"><h3>${a}</h3><p>${b}</p><b>${c}</b></div>`).join('');
+const cards=[["Ochutnávka kruhu","Jeden večer, 3 hodiny. Sednete si ke kruhu a odnesete si první misku.","890 Kč","#e6d7c6","#22170f","img/kruh.jpg"],["Základy točení","4 lekce, každé úterý. Hrnky, misky a ucha, krok za krokem.","3 400 Kč","#9a5a3a","#fff","img/kurz.jpg"],["Glazování a výpal","2 soboty. Namícháte si vlastní glazuru a uvidíte otevírání pece.","2 100 Kč","#2f5ed8","#fff","img/dishes.jpg"]];
+$('#cards').innerHTML=cards.map(([h,p,pr,bg,fg,src])=>`<article class="card" style="background:${bg};color:${fg}"><div class="c"><div><h3>${h}</h3><p style="margin-top:14px">${p}</p></div><div class="pr">${pr}</div></div><div class="im"><img src="${src}" alt="" loading="lazy"></div></article>`).join('');
+$('#mq').innerHTML=Array(2).fill(["hrnky","misky","talíře","konvice","kurzy na kruhu","zakázky pro kavárny"].map(w=>w+' <em>✦</em>').join(' ')).join(' ');
+$('#f').addEventListener('submit',e=>{e.preventDefault();$('#ok').textContent='Díky! Tohle je ukázkový formulář, zpráva se nikam neodeslala.'});
+
+if(window.gsap&&window.ScrollTrigger&&window.SplitText&&window.Lenis){
+  gsap.registerPlugin(ScrollTrigger,SplitText);
+  const mm=gsap.matchMedia();
+  mm.add({motion:'(prefers-reduced-motion: no-preference)',mob:'(max-width: 767px)',fine:'(hover: hover) and (pointer: fine)'},ctx=>{
+    const {motion,mob,fine}=ctx.conditions;
+    if(!motion)return;
+    document.documentElement.classList.add('anim');
+
+    // Plynulý scroll
+    const lenis=new Lenis({lerp:.1,smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);
+    const raf=t=>lenis.raf(t*1000);gsap.ticker.add(raf);gsap.ticker.lagSmoothing(0);
+    const links=[...document.querySelectorAll('a[href^="#"]')],go=e=>{const t=document.querySelector(e.currentTarget.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t)}};
+    links.forEach(a=>a.addEventListener('click',go));
+
+    gsap.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+
+    // 1 Úvod: okno -> celá obrazovka, nápis se rozjede, nadpis vyjede po slovech
+    const h1=$('#h1');h1.setAttribute('aria-label',h1.textContent);
+    const hs=SplitText.create(h1,{type:'words',mask:'words'});
+    gsap.set('.frame',{clipPath:mob?'inset(25% 14% round 16px)':'inset(26% 33% round 18px)'});
+    gsap.set('.frame img',{scale:1.35});
+    gsap.set(hs.words,{yPercent:110});
+    gsap.set(['.hcopy p','.hbtns'],{autoAlpha:0,y:24});
+    gsap.set('.word',{'--w':120,'--s':0});
+    gsap.to('.word',{'--w':420,duration:1.6,ease:'power3.out',delay:.3});
+    gsap.timeline({scrollTrigger:{trigger:'#intro',start:'top top',end:mob?'+=120%':'+=170%',scrub:1,pin:true,anticipatePin:1}})
+      .to('.hint',{autoAlpha:0,duration:.1},0)
+      .to('.frame',{clipPath:'inset(0% 0% round 0px)',ease:'power2.inOut',duration:1},0)
+      .to('.frame img',{scale:1,ease:'power2.inOut',duration:1},0)
+      .fromTo('.word',{'--w':420,'--s':0},{'--w':900,'--s':100,ease:'power1.inOut',duration:.55,immediateRender:false},0)
+      .to('.word .l',{xPercent:-140,ease:'power2.in',duration:.8},0)
+      .to('.word .r',{xPercent:120,ease:'power2.in',duration:.8},0)
+      .to('.word',{autoAlpha:0,duration:.3},.5)
+      .to(hs.words,{yPercent:0,stagger:.05,ease:'power3.out',duration:.4},.75)
+      .to(['.hcopy p','.hbtns'],{autoAlpha:1,y:0,stagger:.08,duration:.3},1)
+      .to({},{duration:.25});
+
+    // 2 Nadpisy po řádcích a slovech
+    document.querySelectorAll('[data-split]').forEach(el=>{
+      el.setAttribute('aria-label',el.textContent);
+      SplitText.create(el,{type:'lines,words',mask:'lines',autoSplit:true,onSplit:s=>gsap.from(s.words,{yPercent:110,stagger:.035,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%'}})});
+    });
+    // čísla
+    document.querySelectorAll('[data-n]').forEach(el=>{const o={v:0},n=+el.dataset.n;gsap.to(o,{v:n,duration:1.6,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%'},onUpdate:()=>el.textContent=Math.round(o.v).toLocaleString('cs')})});
+
+    // 3 Signature moment: kruh. Fáze se střídají, kruh se točí, barva se mění, na konci fotka zaplaví obrazovku.
+    const ts=gsap.utils.toArray('#txt .t'),ps=gsap.utils.toArray('#pics img'),ds=gsap.utils.toArray('#dots i');
+    gsap.set(ts.slice(1),{autoAlpha:0,y:50});gsap.set(ps.slice(1),{autoAlpha:0,scale:1.15});gsap.set(ds[0],{opacity:1});
+    gsap.set('.stage .pics',{clipPath:'circle(8% at 50% 50%)'});gsap.set('.stage .ring',{autoAlpha:0,scale:.7});
+    const k=gsap.timeline({scrollTrigger:{trigger:'#kruh',start:'top top',end:mob?'+=260%':'+=380%',scrub:1,pin:true,anticipatePin:1}});
+    k.to('.stage .pics',{clipPath:'circle(50% at 50% 50%)',ease:'power3.out',duration:.6},0)
+     .to('.stage .ring',{autoAlpha:1,scale:1,ease:'power3.out',duration:.6},0)
+     .to('.stage .ring',{rotate:300,ease:'none',duration:4.2},0)
+     .to({},{duration:.5});
+    phases.forEach((p,i)=>{if(!i)return;
+      k.to(ts[i-1],{autoAlpha:0,y:-50,duration:.4})
+       .to(ps[i-1],{autoAlpha:0,scale:.92,duration:.5},'<')
+       .to('.stage .bgc',{backgroundColor:p[4],duration:.5},'<')
+       .to(ds[i-1],{opacity:.25,duration:.2},'<').to(ds[i],{opacity:1,duration:.2},'<')
+       .to(ps[i],{autoAlpha:1,scale:1,duration:.5},'<.1')
+       .to(ts[i],{autoAlpha:1,y:0,duration:.4},'<.1')
+       .to({},{duration:.7});
+    });
+    k.to(['.stage .txt','.stage .head','.dots','.stage .ring'],{autoAlpha:0,duration:.3})
+     .to('.stage .disc',{left:'50%',top:'50%',width:'max(150vw,150vh)',ease:'power2.in',duration:.8},'<')
+     .to('.stage .pics',{clipPath:'circle(50% at 50% 50%)',duration:.8},'<');
+
+    // 4 Pás textu se posouvá se scrollem
+    gsap.fromTo('#mq',{xPercent:0},{xPercent:-50,ease:'none',scrollTrigger:{trigger:'.marq',start:'top bottom',end:'bottom top',scrub:.5}});
+
+    // 5 Kolekce: odhalení zespodu + zoom, položky v dávkách
+    gsap.timeline({scrollTrigger:{trigger:'#big',start:'top 88%',end:'top 30%',scrub:1}})
+      .fromTo('#big',{clipPath:'inset(100% 0 0 0 round 8px)'},{clipPath:'inset(0% 0 0 0 round 8px)',ease:'none'},0)
+      .fromTo('#big img',{scale:1.3},{scale:1,ease:'none'},0);
+    gsap.set('.it',{autoAlpha:0,y:40});
+    ScrollTrigger.batch('.it',{start:'top 90%',onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,stagger:.08,duration:.8,ease:'power3.out',overwrite:true})});
+
+    // 6 Kurzy: balíček karet
+    const cs=gsap.utils.toArray('.card');
+    cs.forEach((c,i)=>{if(i<cs.length-1)gsap.to(c,{scale:.92,'--dim':.28,ease:'none',scrollTrigger:{trigger:cs[i+1],start:'top bottom',end:'top 12%',scrub:true}})});
+
+    // 7 Magnetická tlačítka (jen myš)
+    const offs=[];
+    if(fine)document.querySelectorAll('.magnet').forEach(b=>{const xT=gsap.quickTo(b,'x',{duration:.4,ease:'power3'}),yT=gsap.quickTo(b,'y',{duration:.4,ease:'power3'});
+      const mv=e=>{const r=b.getBoundingClientRect();xT((e.clientX-r.left-r.width/2)*.3);yT((e.clientY-r.top-r.height/2)*.3)},lv=()=>{xT(0);yT(0)};
+      b.addEventListener('pointermove',mv);b.addEventListener('pointerleave',lv);offs.push(()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerleave',lv)})});
+
+    document.fonts.ready.then(()=>ScrollTrigger.refresh());
+    addEventListener('load',()=>ScrollTrigger.refresh());
+    return()=>{gsap.ticker.remove(raf);lenis.destroy();links.forEach(a=>a.removeEventListener('click',go));offs.forEach(f=>f());hs.revert();document.documentElement.classList.remove('anim')};
+  });
+}
+}
+</script>
+</body>
+</html>
